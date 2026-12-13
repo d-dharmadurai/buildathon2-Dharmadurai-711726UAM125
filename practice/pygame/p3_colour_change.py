@@ -14,3 +14,34 @@ import random
 import pygame
 
 # Put the code from the guide here.
+pygame.init()
+screen = pygame.display.set_mode((800, 600))
+pygame.display.set_caption("Press SPACE, R, G, or B")
+clock = pygame.time.Clock()
+
+color = (30, 30, 46)
+
+running = True
+while running:
+  for event in pygame.event.get():
+    if event.type == pygame.QUIT:
+      running = False
+    if event.type == pygame.KEYDOWN:
+      if event.key == pygame.K_SPACE:
+        color = (
+            random.randint(0, 255),
+            random.randint(0, 255),
+            random.randint(0, 255),
+        )
+      elif event.key == pygame.K_r:
+        color = (255, 0, 0)
+      elif event.key == pygame.K_g:
+        color = (0, 255, 0)
+      elif event.key == pygame.K_b:
+        color = (0, 0, 255)
+
+  screen.fill(color)
+  pygame.display.flip()
+  clock.tick(60)
+
+pygame.quit()
